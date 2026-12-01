@@ -5,16 +5,17 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export PATH="/usr/local/sbin:$PATH"
 # TODO: make this configurable
 export HOMEBREW_BUNDLE_FILE=${DOTFILES_HOME}/install/Brewfile
+export HOMEBREW_BUNDLE_FILE_GLOBAL=${DOTFILES_HOME}/install/Brewfile
 
 # Aliases
 
-alias bbi="brew bundle install"
-alias bbch="brew bundle check"
-alias bbcl="brew bundle cleanup"
-alias bbd="brew bundle dump --describe --force"
-alias bbe="brew bundle exec"
-alias bbl="brew bundle list"
-alias bbh="brew bundle --help"
+alias bbi="brew bundle --global install"
+alias bbch="brew bundle --global check"
+alias bbcl="brew bundle --global cleanup"
+alias bbd="brew bundle --global dump --formula --cask --tap --mas --vscode --go --npm --force"
+alias bbe="brew bundle --global exec"
+alias bbl="brew bundle --global list"
+alias bbh="brew bundle --global --help"
 
 # Functions
 

@@ -113,7 +113,7 @@ brew "unbound"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # World's fastest OpenAPI & Swagger linter
-brew "vacuum", link: false
+brew "vacuum"
 # Tool for creating isolated virtual python environments
 brew "virtualenv"
 # Internet file retriever
@@ -123,7 +123,7 @@ brew "yq"
 # UNIX shell (command interpreter)
 brew "zsh"
 # The worlds sexiest OpenAPI diffing and change detection engine
-brew "pb33f/taps/openapi-changes", link: false
+brew "pb33f/taps/openapi-changes", link: false, trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Write, edit, and chat about your code with AI
@@ -150,7 +150,8 @@ cask "microsoft-teams"
 cask "ngrok"
 # VPN client for secure internet access and private browsing
 cask "nordvpn"
-cask "openapi-changes"
+# The worlds most powerful OpenAPI diffing and change detection engine
+cask "pb33f/taps/openapi-changes", trusted: true
 # Collaboration platform for API development
 cask "postman"
 # Music streaming service
@@ -232,6 +233,7 @@ vscode "tim-koehler.helm-intellisense"
 vscode "twxs.cmake"
 vscode "zxh404.vscode-proto3"
 go "golang.org/x/tools/gopls"
+npm "browse"
 npm "dotenv-cli"
 npm "npm-check-updates"
 npm "yarn"
