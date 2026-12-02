@@ -116,21 +116,6 @@ export SHOW_AWS_PROMPT=false
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/Users/matthewspringer/miniconda/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/Users/matthewspringer/miniconda/etc/profile.d/conda.sh" ]; then
-        . "/Users/matthewspringer/miniconda/etc/profile.d/conda.sh"
-    else
-        export PATH="/Users/matthewspringer/miniconda/bin:$PATH"
-    fi
-fi
-unset __conda_setup
-# <<< conda initialize <<<
-
 # >>> rbenv initialize >>>
 eval "$(rbenv init - zsh)"
 # <<< rbenv initialize <<<
@@ -143,5 +128,21 @@ export PATH=$PATH:$(go env GOPATH)/bin
 export PATH="$PATH:/usr/local/opt/libpq/bin"
 # <<< libpq initialize <<<
 
+# >>> local aliases initialize >>>
+export PATH="$HOME/.local/bin:$PATH"
+# <<< local aliases initialize <<<
+
 autoload -U +X bashcompinit && bashcompinit
-complete -o nospace -C /usr/local/bin/terraform terraform
+complete -o nospace -C $(which terraform) terraform
+
+if command -v ngrok &>/dev/null; then
+  eval "$(ngrok completion)"
+fi
+
+if command -v twilio &>/dev/null; then
+  eval $(twilio autocomplete:script zsh)
+fi
+
+if command -v direnv &>/dev/null; then
+  eval "$(direnv hook zsh)"
+fi

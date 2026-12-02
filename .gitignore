@@ -7,6 +7,9 @@ stow/aws/credentials
 # Kubernetes
 stow/kube/config
 
+# Cursor (secrets / machine-local; keep skills & personal config tracked)
+stow/cursor/mcp.json
+
 # ZSH
 # TODO: git-crypt a separate secrets file so I can check in non-secret env vars
 stow/zsh/.zprofile
