@@ -1,8 +1,18 @@
 {
   "builder": {
     "gc": {
-      "defaultKeepStorage": "20GB",
-      "enabled": true
+      "enabled": true,
+      "policy": [
+        {
+          "reservedSpace": "5GB",
+          "filter": ["unused-for=120h"]
+        },
+        {
+          "reservedSpace": "5GB",
+          "maxUsedSpace": "20GB",
+          "all": true
+        }
+      ]
     }
   },
   "debug": true,

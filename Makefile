@@ -12,7 +12,7 @@ export ACCEPT_EULA = Y
 
 all: $(OS)
 
-macos: sudo core-macos packages link
+macos: sudo core-macos packages link launchd
 
 linux: core-linux link
 
@@ -66,6 +66,9 @@ stow-unlink: stow-$(OS)
 	# stow --delete --dotfiles -t $(HOME)/.kube kube
 	for FILE in $$(\ls -A $(STOW_DIR)/zsh); do if [ -f $(HOME)/$$FILE.bak ]; then \
 		mv -v $(HOME)/$$FILE.bak $(HOME)/$${FILE%%.bak}; fi; done
+
+launchd:
+	macos/cache/install-agents.sh
 
 link: stow-$(OS)
 	for FILE in $$(\ls -A runcom); do if [ -f $(HOME)/$$FILE -a ! -h $(HOME)/$$FILE ]; then \
