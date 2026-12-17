@@ -128,6 +128,13 @@ export PATH=$PATH:$(go env GOPATH)/bin
 export PATH="$PATH:/usr/local/opt/libpq/bin"
 # <<< libpq initialize <<<
 
+# >>> n initialize >>>
+# User-owned prefix. n defaults to /usr/local, which is not writable.
+# https://github.com/tj/n#optional-environment-variables
+export N_PREFIX="$HOME/.n"
+export PATH="$N_PREFIX/bin:$PATH"
+# <<< n initialize <<<
+
 # >>> local aliases initialize >>>
 export PATH="$HOME/.local/bin:$PATH"
 # <<< local aliases initialize <<<

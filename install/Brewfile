@@ -74,8 +74,6 @@ brew "libpq"
 brew "mackup"
 # Mac App Store command-line interface
 brew "mas"
-# CLI for Mermaid library
-brew "mermaid-cli"
 # Run a Kubernetes cluster locally
 brew "minikube"
 # Node version management
@@ -124,10 +122,10 @@ brew "yq"
 brew "zsh"
 # The worlds sexiest OpenAPI diffing and change detection engine
 brew "pb33f/taps/openapi-changes", link: false, trusted: true
+# unleash the power of Twilio from your command prompt
+brew "twilio/brew/twilio", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
-# Write, edit, and chat about your code with AI
-cask "cursor"
 # API documentation browser and code snippet manager
 cask "dash"
 # App to build and share containerised applications and microservices
@@ -136,6 +134,8 @@ cask "docker-desktop"
 cask "gcloud-cli"
 # Web browser
 cask "google-chrome"
+# Write, edit, and chat about your code with AI
+cask "grok-build-app"
 # Desktop automation application
 cask "hammerspoon"
 # App to manage software development and track bugs
@@ -156,7 +156,7 @@ cask "pb33f/taps/openapi-changes", trusted: true
 cask "postman"
 # Music streaming service
 cask "spotify"
-cask "vacuum"
+cask "daveshanley/vacuum/vacuum"
 # Open-source code editor
 cask "visual-studio-code"
 # Video communication and virtual meeting platform
@@ -233,7 +233,4 @@ vscode "tim-koehler.helm-intellisense"
 vscode "twxs.cmake"
 vscode "zxh404.vscode-proto3"
 go "golang.org/x/tools/gopls"
-npm "browse"
-npm "dotenv-cli"
-npm "npm-check-updates"
-npm "yarn"
+npm "corepack"
